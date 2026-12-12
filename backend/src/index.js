@@ -532,7 +532,9 @@ function createAuth(env) {
         }
       }
     },
-    baseURL: env.BETTER_AUTH_URL || "https://links.colony.dpdns.org",
+    // Keep OAuth initiation and Google callback on the same public origin behind the Pages proxy.
+    // Do not let a Worker-only BETTER_AUTH_URL split the OAuth cookie/state across hosts.
+    baseURL: "https://links.colony.dpdns.org",
     basePath: "/api/auth",
     trustedOrigins: [
       "https://links.colony.dpdns.org",
