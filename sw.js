@@ -1,4 +1,4 @@
-const CACHE_NAME = "colony-links-shell-v1";
+const CACHE_NAME = "colony-links-shell-v2";
 const APP_SHELL = ["/", "/index.html", "/signup.html", "/manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
