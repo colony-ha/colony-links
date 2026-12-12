@@ -4,7 +4,7 @@
   window.__COLONY_LINKS_ZINO__ = true;
   const API_URL = "https://zino-ai-api.colonyus666.workers.dev/v1/chat";
   const SITE_ID = "colony-links";
-  const lang = (() => { const value = (document.documentElement.lang || document.body?.lang || "en").toLowerCase(); return value.startsWith("ar") ? "ar" : value.startsWith("fr") ? "fr" : "en"; })();
+  const lang = (() => { let preferred = ""; try { preferred = localStorage.getItem("colony-links-lang") || ""; } catch (_) {} const value = (preferred || document.documentElement.lang || document.body?.lang || "en").toLowerCase(); return value.startsWith("ar") ? "ar" : value.startsWith("fr") ? "fr" : "en"; })();
   const copy = {
     en: { name:"ZINO AI", subtitle:"COLONY LINKS assistant", greeting:"Hello! I'm ZINO, your COLONY LINKS assistant. How can I help you?", placeholder:"Write your message…", send:"Send", open:"Open ZINO AI assistant", close:"Close chat", thinking:"ZINO is typing…", error:"Sorry, I couldn't connect. Please try again.", online:"Online" },
     fr: { name:"ZINO AI", subtitle:"Assistant COLONY LINKS", greeting:"Bonjour ! Je suis ZINO, votre assistant COLONY LINKS. Comment puis-je vous aider ?", placeholder:"Écrivez votre message…", send:"Envoyer", open:"Ouvrir l’assistant ZINO AI", close:"Fermer la discussion", thinking:"ZINO écrit…", error:"Désolé, la connexion a échoué. Réessayez.", online:"En ligne" },
